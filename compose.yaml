@@ -1,0 +1,44 @@
+
+services:
+  api:
+    build:
+      context: ./api
+    image: docuflow-api:1.0
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')"
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    networks:
+      - docuflow-network
+
+  frontend:
+    build:
+      context: ./frontend
+    image: docuflow-frontend:1.0
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q -O /dev/null http://127.0.0.1/ || exit 1
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    networks:
+      - docuflow-network
+
+networks:
+  docuflow-network:
+    driver: bridge

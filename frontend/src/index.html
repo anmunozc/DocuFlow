@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DocuFlow - Consulta y organización de documentos">
+    <title>DocuFlow | Catálogo documental</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <a href="#" class="brand">Docu<span>Flow</span></a>
+            <span class="system-label">Catálogo documental</span>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <section class="welcome">
+            <p class="eyebrow">GESTIÓN DOCUMENTAL</p>
+            <h1>Consulta de documentos</h1>
+            <p>Encuentra y consulta la información del catálogo documental.</p>
+        </section>
+
+        <section class="status-panel">
+            <span id="api-indicator" class="status-indicator"></span>
+            <span id="api-status">Comprobando conexión con el servidor...</span>
+        </section>
+
+        <section class="catalog">
+            <div class="catalog-heading">
+                <div>
+                    <h2>Documentos disponibles</h2>
+                    <p id="document-count">Cargando catálogo...</p>
+                </div>
+            </div>
+
+            <div class="filters">
+                <div class="search-box">
+                    <label for="search-input">Buscar documento</label>
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Escribe el nombre del documento..."
+                    >
+                </div>
+
+                <div class="category-box">
+                    <label for="category-filter">Filtrar por categoría</label>
+                    <select id="category-filter">
+                        <option value="">Todas las categorías</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="documents-container" class="documents-grid">
+                <p class="loading-message">Cargando documentos...</p>
+            </div>
+
+            <p id="empty-message" class="empty-message hidden">
+                No se encontraron documentos con los criterios seleccionados.
+            </p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>DocuFlow · Proyecto académico de integración y despliegue</p>
+        </div>
+    </footer>
+</body>
+</html>
