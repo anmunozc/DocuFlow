@@ -1,10 +1,20 @@
 
+# Servicios que componen la aplicación DocuFlow
 services:
+
+  # Backend: API desarrollada con Flask y ejecutada mediante Gunicorn
   api:
     build:
       context: ./api
     image: docuflow-api:1.0
     restart: unless-stopped
+
+    # Variables de configuración del entorno
+    environment:
+      APP_NAME: ${APP_NAME:-DocuFlow}
+      APP_ENV: ${APP_ENV:-development}
+
+    # Comprobar que la API responda correctamente
     healthcheck:
       test:
         - CMD
@@ -15,19 +25,29 @@ services:
       timeout: 3s
       retries: 5
       start_period: 5s
+
+    # Conectar la API a la red interna
     networks:
       - docuflow-network
 
+  # Frontend: aplicación web servida mediante Nginx
   frontend:
     build:
       context: ./frontend
     image: docuflow-frontend:1.0
+
+    # Publicar el frontend en el puerto 8080 del equipo
     ports:
       - "8080:80"
+
     restart: unless-stopped
+
+    # Esperar a que la API esté saludable
     depends_on:
       api:
         condition: service_healthy
+
+    # Comprobar que Nginx responda correctamente
     healthcheck:
       test:
         - CMD-SHELL
@@ -36,9 +56,12 @@ services:
       timeout: 3s
       retries: 5
       start_period: 5s
+
+    # Conectar el frontend a la red interna
     networks:
       - docuflow-network
 
+# Red compartida para la comunicación entre servicios
 networks:
   docuflow-network:
     driver: bridge
