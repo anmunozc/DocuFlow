@@ -51,7 +51,7 @@ jobs:
       # Simular el despliegue local
       - name: Simular despliegue
         run: |
-          docker compose up -d
+          docker compose up -d --wait --wait-timeout 60
 
       # Comprobar disponibilidad de servicios
       - name: Verificar API y documentos
